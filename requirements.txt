@@ -1,0 +1,5 @@
+jupyterlite-core>=0.6,<1
+jupyterlite-pyodide-kernel>=0.6,<1
+Jinja2>=3.1,<4
+Markdown>=3.6,<4
+jupyter-server>=2,<3

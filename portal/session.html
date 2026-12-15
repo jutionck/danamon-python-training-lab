@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ session.title }}{% endblock %}
+{% block body %}
+<div class="crumb"><a href="index.html">Course overview</a><span>/</span> Day {{ session.day }}<span>/</span> Session {{ session.number }}</div>
+<section class="page-head"><div class="eyebrow">Day {{ session.day }} · Session {{ session.number }}</div><h1>{{ session.title }}</h1><p>{{ session.description }}</p>
+<div class="actions"><a class="button" href="lab/index.html?path={{ session.file }}">Open notebook in lab ↗</a><a class="textlink" href="files/{{ session.file }}" download>Download notebook ↓</a></div></section>
+<div class="reader"><aside><div class="toc"><h2>In this session</h2>{% for anchor, label in session.outline %}<a href="#{{ anchor }}">{{ label }}</a>{% endfor %}</div></aside>
+<article class="prose">{% for c in session.cells %}<section id="{{ c.anchor }}">{% if c.markdown %}{{ c.body|safe }}{% else %}<pre><code>{{ c.body }}</code></pre>{% endif %}</section>{% endfor %}<a class="button" href="index.html">Back to course overview</a></article></div>
+{% endblock %}
