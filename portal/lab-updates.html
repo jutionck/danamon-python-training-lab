@@ -1,0 +1,17 @@
+<meta name="course-revision" content="{{ revision }}">
+<link rel="stylesheet" href="../lab-updates.css?v={{ revision }}">
+<script type="application/json" id="course-catalog">{{ catalog|tojson }}</script>
+<aside id="trainer-materials" aria-label="Trainer materials">
+  <details>
+    <summary>Trainer materials</summary>
+    <div class="trainer-panel">
+      <h2>Published materials</h2>
+      <p id="trainer-status" aria-live="polite">Your practice notebook saves separately.</p>
+      <div id="trainer-changes"></div>
+      <nav aria-label="Published session readers">
+        {% for file, s in catalog.sessions.items() %}<a href="../{{ s.page }}?v={{ revision }}" target="_blank" rel="noopener">{{ s.title }} ↗</a>{% endfor %}
+      </nav>
+    </div>
+  </details>
+</aside>
+<script defer src="../updates.js?v={{ revision }}"></script>

@@ -3,7 +3,7 @@
 <div class="crumb"><a href="index.html">Course overview</a><span>/</span> Resources</div>
 <section class="page-head"><div class="eyebrow">Python for AI Architects</div><h1>Training resources</h1><p>Get the course notebooks and the banking datasets used in each session.</p></section>
 <div class="resource-grid"><section class="panel"><h2>Notebooks</h2>
-{% for s in sessions %}<a class="file" href="files/{{ s.file }}" download><span class="file-icon" aria-hidden="true">PY</span><span><strong>{{ s.title }}</strong><small>Day {{ s.day }} · Session {{ s.number }} · IPYNB</small></span><b aria-hidden="true">↓</b></a>{% endfor %}</section>
-<section class="panel"><h2>Practice datasets</h2>{% for d in datasets %}<a class="file" href="files/data/{{ d.name }}.csv" download><span class="file-icon" aria-hidden="true">CSV</span><span><strong>{{ d.name }}.csv</strong><small>{{ "{:,}".format(d.rows) }} rows</small></span><b aria-hidden="true">↓</b></a>{% endfor %}<a class="textlink" href="files/data/data_dictionary.md" download>Download data dictionary ↓</a></section></div>
+{% for s in sessions %}<a class="file" href="files/{{ s.file }}?v={{ revision }}" download><span class="file-icon" aria-hidden="true">PY</span><span><strong>{{ s.title }}</strong><small>Day {{ s.day }} · Session {{ s.number }} · IPYNB</small></span><b aria-hidden="true">↓</b></a>{% endfor %}</section>
+<section class="panel"><h2>Practice datasets</h2>{% for d in datasets %}<a class="file" href="files/data/{{ d.name }}.csv?v={{ revision }}" download><span class="file-icon" aria-hidden="true">CSV</span><span><strong>{{ d.name }}.csv</strong><small>{{ "{:,}".format(d.rows) }} rows</small></span><b aria-hidden="true">↓</b></a>{% endfor %}<a class="textlink" href="files/data/data_dictionary.md?v={{ revision }}" download>Download data dictionary ↓</a></section></div>
 <article id="dictionary" class="prose dictionary">{{ dictionary|safe }}</article>
 {% endblock %}

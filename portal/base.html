@@ -7,7 +7,9 @@
   <link rel="icon" href="lab/favicon.ico">
   {% block config %}{% endblock %}
   <title>{% block title %}Course overview{% endblock %} · Python Training Lab</title>
-  <link rel="stylesheet" href="portal.css">
+  <meta name="course-revision" content="{{ revision }}">
+  <link rel="stylesheet" href="portal.css?v={{ revision }}">
+  <script defer src="updates.js?v={{ revision }}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

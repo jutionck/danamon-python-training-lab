@@ -29,7 +29,7 @@ txns = pd.read_csv(
   {% endfor %}</div>{% endfor %}</section>
   <aside class="side">
     <h2>Practice files</h2><p>Download the synthetic CSVs used throughout the course.</p>
-    {% for d in datasets %}<a class="file" href="files/data/{{ d.name }}.csv" download><span class="file-icon" aria-hidden="true">CSV</span><span><strong>{{ d.name }}.csv</strong><small>{{ "{:,}".format(d.rows) }} rows</small></span><b aria-hidden="true">↓</b></a>{% endfor %}
+    {% for d in datasets %}<a class="file" href="files/data/{{ d.name }}.csv?v={{ revision }}" download><span class="file-icon" aria-hidden="true">CSV</span><span><strong>{{ d.name }}.csv</strong><small>{{ "{:,}".format(d.rows) }} rows</small></span><b aria-hidden="true">↓</b></a>{% endfor %}
     <a class="textlink" href="resources.html#dictionary">View data dictionary <span aria-hidden="true">→</span></a>
     <div class="practice"><div class="eyebrow">Notebook practice</div><h3>Exercise library</h3><p>Find a specific exercise by session and difficulty.</p><a class="textlink" href="exercises.html">Browse {{ total }} exercises <span aria-hidden="true">→</span></a></div>
   </aside>

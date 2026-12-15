@@ -28,3 +28,9 @@ Workflow di `.github/workflows/pages.yml` membangun portal dari cabang `main` da
 Gunakan dataset sintetis yang disertakan untuk latihan. Notebook membaca CSV dari folder lokal. Saat pertama kali menjalankan kernel, browser peserta memerlukan akses internet untuk memuat Pyodide dan paket Python.
 
 Untuk mengubah materi, perbarui notebook atau dataset, jalankan `python build.py` untuk menguji hasilnya, lalu push perubahan ke `main`.
+
+## Pembaruan materi saat kelas
+
+Trainer mengubah notebook atau berkas latihan di repositori, lalu push ke `main`. Setelah workflow Pages selesai, halaman peserta yang sedang aktif memeriksa versi publikasi setiap 15 detik. Tab yang kembali aktif atau tersambung kembali juga memeriksa versi. Halaman materi, daftar latihan, dan sumber daya memuat revisi baru secara otomatis.
+
+Di JupyterLite, panel **Trainer materials** menampilkan perubahan materi, cuplikan kode, dan tautan ke berkas yang diperbarui. Peserta dapat terus mengetik dan menjalankan notebook pribadi selama pembaruan. **Open notebook in lab** membuka notebook kerja peserta. **Open published revision** membuka salinan terpisah untuk edisi tersebut beserta dataset yang sesuai. Jawaban yang sudah disimpan tetap tersedia di notebook kerja pada profil browser yang sama.
