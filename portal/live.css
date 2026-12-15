@@ -1,0 +1,74 @@
+#live-class {
+  position: fixed;
+  bottom: 24px;
+  right: 174px;
+  z-index: 1001;
+  color: #101827;
+  font: 14px/1.5 Arial, Helvetica, sans-serif;
+}
+#live-class [hidden] {display: none}
+#live-class button, #live-class input {
+  font: inherit;
+  border-radius: 6px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+}
+#live-class button {
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  color: white;
+  background: #142A63;
+}
+#live-class button:hover {background: #21439A}
+#live-class #live-toggle {padding: 5px 12px; background: #C2410C}
+#live-class .quiet {background: #EAF0FB; color: #142A63}
+#live-class #live-end {background: #C2410C; margin-left: auto}
+#live-panel {
+  position: fixed;
+  right: 12px;
+  bottom: 62px;
+  width: min(390px, 95vw);
+  background: white;
+  border: 1px solid #D8DEE9;
+  border-bottom: 4px solid #FF6B1A;
+  padding: 16px;
+  border-radius: 9px;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 75px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#live-panel .live-row {display: flex; align-items: center; justify-content: space-between; gap: 8px}
+#live-panel .live-row:last-child:has(button:not([hidden])) {margin-top: 12px}
+#live-panel h2 {font: 700 18px Arial, sans-serif; color: #142A63; margin: 0}
+#live-panel input {display: block; width: 100%; margin: 5px 0 10px; border: 1px solid #60718F; color: #101827; background: white}
+#live-panel p {margin: 10px 0}
+#live-panel label, #live-panel summary {font-weight: 700; color: #142A63}
+#live-panel summary {cursor: pointer}
+#live-panel details {border-top: 1px solid #D8DEE9; padding-top: 10px}
+#live-panel video {width: 100%; max-height: calc(100dvh - 250px); background: #0B1F3A; display: block; border-radius: 5px}
+#live-class.watching #live-panel {width: min(45vw, 820px)}
+#live-class.expanded #live-panel {width: min(95vw, 1440px)}
+@media (min-width: 900px) {
+  body:has(#live-class.watching:not(.expanded) #live-panel:not([hidden])) .jp-LabShell {
+    width: calc(100% - min(45vw, 820px) - 24px) !important;
+  }
+  #live-class.watching:not(.expanded) #live-panel {top: 12px; bottom: auto}
+  body:has(#live-class.watching:not(.expanded) #live-panel:not([hidden]))::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: calc(min(45vw, 820px) + 24px);
+    background: #FCF9F5;
+    z-index: 0;
+    pointer-events: none;
+  }
+}
+@media (max-width: 899px) {
+  #live-class.watching #live-panel {width: min(95vw, 500px)}
+  #live-class.watching.expanded #live-panel {width: 95vw}
+}
+@media (max-width: 360px) {
+  #live-class {right: auto; left: 6px}
+}

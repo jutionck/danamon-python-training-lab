@@ -83,7 +83,11 @@
       link(session.title + ' ↗', versioned(session.page, nextRevision))));
     document.getElementById('trainer-changes').replaceChildren(updates);
     document.getElementById('trainer-status').textContent = 'The trainer published a course update. Your notebook is still open.';
-    panel.querySelector('details').open = true;
+    if (document.querySelector('#live-panel:not([hidden])')) {
+      panel.querySelector('summary').textContent = 'New materials';
+    } else {
+      panel.querySelector('details').open = true;
+    }
     catalog = next;
     revision = nextRevision;
   }

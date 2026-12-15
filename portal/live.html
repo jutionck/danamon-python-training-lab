@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="../live.css?v={{ revision }}">
+<aside id="live-class" aria-label="Live class">
+  <button type="button" id="live-toggle" aria-controls="live-panel" aria-expanded="false">Live class</button>
+  <section id="live-panel" aria-labelledby="live-heading" hidden>
+    <div class="live-row">
+      <h2 id="live-heading">Live class</h2>
+      <button type="button" class="quiet" id="live-hide">Minimize</button>
+    </div>
+    <p id="live-status" role="status"></p>
+    <div id="live-lobby">
+      <form id="live-join">
+        <label for="live-invitation">Trainer’s live link</label>
+        <input id="live-invitation" required type="url" autocomplete="off" spellcheck="false" placeholder="Paste the class link">
+        <button type="submit">Watch live</button>
+      </form>
+      <p>Watch the trainer’s tab while working in your own notebook. Your screen, camera and microphone stay private.</p>
+      <details>
+        <summary>Present as trainer</summary>
+        <p>Choose the JupyterLab tab in the browser picker. Anyone with your link can see everything in that tab until you stop sharing. Video only.</p>
+        <button type="button" id="live-start">Share a lab tab</button>
+      </details>
+    </div>
+    <div id="live-presenter" hidden>
+      <label for="live-url">Participant link</label>
+      <input id="live-url" readonly>
+      <button type="button" id="live-copy">Copy link</button>
+    </div>
+    <video id="live-video" autoplay playsinline muted controls hidden aria-label="Read-only video of the trainer’s tab"></video>
+    <div class="live-row">
+      <button type="button" id="live-expand" class="quiet" hidden>Enlarge</button>
+      <button type="button" id="live-end" hidden>Leave</button>
+    </div>
+  </section>
+</aside>
+<script defer src="../live.js?v={{ revision }}"></script>

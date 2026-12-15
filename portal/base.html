@@ -19,7 +19,8 @@
     <img class="danamon" src="danamon.jpg" width="205" height="134" alt="Danamon">
   </a>
   <nav aria-label="Course navigation">{% for name, link in [('Overview','index.html'),('Exercises','exercises.html'),('Resources','resources.html')] %}<a href="{{ link }}" {% if nav == name %}class="active" {% if not session %}aria-current="page"{% endif %}{% endif %}>{{ name }}</a>{% endfor %}</nav>
-  <a class="lab" href="lab/">Open lab <span aria-hidden="true">↗</span></a>
+  <div class="lab-links"><a href="lab/index.html#live">Live class</a>
+  <a class="lab" href="lab/">Open lab <span aria-hidden="true">↗</span></a></div>
 </div></header>
 <main id="main" class="wrap">{% block body %}{% endblock %}</main>
 <footer><div class="wrap"><strong>Enigma Camp × Danamon</strong><span>Python for AI Architects · Module 6</span></div></footer>
