@@ -119,7 +119,8 @@ def build():
     page("resources.html", "resources.html", "Resources", dictionary=render_markdown(dictionary))
     for session in sessions:
         page(session["page"], "session.html", "Overview", session=session)
-    shutil.copy2(PORTAL / "portal.css", SITE)
+    for asset in ("portal.css", "enigma-camp.jpg", "danamon.jpg"):
+        shutil.copy2(PORTAL / asset, SITE)
     shutil.copy2(PORTAL / "updates.js", SITE)
     (SITE / "course-version.json").write_text(json.dumps({"revision": revision}))
     (SITE / "course-catalog.json").write_text(json.dumps(catalog, separators=(",", ":")))

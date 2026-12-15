@@ -1,10 +1,10 @@
-#trainer-materials {position:fixed;right:12px;bottom:24px;z-index:1000;font:14px/1.5 system-ui,sans-serif;color:#19312e}
+#trainer-materials {position:fixed;right:12px;bottom:24px;z-index:1000;font:14px/1.5 Arial,Helvetica,sans-serif;color:#101827}
 #trainer-materials details {display:flex;flex-direction:column-reverse}
-#trainer-materials summary {width:max-content;margin-left:auto;cursor:pointer;padding:5px 12px;background:#164b40;color:white;border-radius:6px;font-weight:600}
-#trainer-materials .trainer-panel {position:absolute;right:0;bottom:100%;margin-bottom:5px;width:min(25rem,90vw);max-height:50vh;overflow:auto;overscroll-behavior:contain;background:white;padding:16px;border:1px solid #c6d5cc;border-radius:8px;box-shadow:0 5px 25px #153b3024}
-#trainer-materials h2 {font-size:17px;margin:0}
+#trainer-materials summary {width:max-content;margin-left:auto;cursor:pointer;padding:5px 12px;background:#142A63;color:white;border-radius:6px;font-weight:600}
+#trainer-materials .trainer-panel {position:absolute;right:0;bottom:100%;margin-bottom:5px;width:min(25rem,90vw);max-height:50vh;overflow:auto;overscroll-behavior:contain;background:white;padding:16px;border:1px solid #D8DEE9;border-radius:8px;border-bottom:4px solid #FF6B1A}
+#trainer-materials h2 {font-size:17px;margin:0;color:#142A63}
 #trainer-materials p {margin:6px 0 12px}
 #trainer-materials nav,#trainer-changes {display:grid;gap:5px}
-#trainer-materials a {color:#155744;text-decoration:underline}
-#trainer-changes section {border-top:1px solid #d6dfd8;padding:7px 0}
-#trainer-changes pre {white-space:pre-wrap;font:12px/1.4 ui-monospace,monospace;max-height:9rem;overflow:auto;background:#eff4ef;padding:6px}
+#trainer-materials a {color:#21439A;text-decoration:underline}
+#trainer-changes section {border-top:1px solid #D8DEE9;padding:7px 0}
+#trainer-changes pre {white-space:pre-wrap;font:12px/1.4 Consolas,"Courier New",monospace;max-height:9rem;overflow:auto;background:#1D2E63;color:white;padding:8px}

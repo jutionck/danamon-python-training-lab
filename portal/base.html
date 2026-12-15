@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123f38">
+  <meta name="theme-color" content="#FCF9F5">
   <link rel="icon" href="lab/favicon.ico">
   {% block config %}{% endblock %}
   <title>{% block title %}Course overview{% endblock %} · Python Training Lab</title>
@@ -14,10 +14,13 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar wrap">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">&gt;_</span>Training Lab</a>
+  <a class="brand" href="index.html" aria-label="Enigma Camp × Danamon · Training Lab">
+    <img class="enigma" src="enigma-camp.jpg" width="588" height="141" alt="Enigma Camp">
+    <img class="danamon" src="danamon.jpg" width="205" height="134" alt="Danamon">
+  </a>
   <nav aria-label="Course navigation">{% for name, link in [('Overview','index.html'),('Exercises','exercises.html'),('Resources','resources.html')] %}<a href="{{ link }}" {% if nav == name %}class="active" {% if not session %}aria-current="page"{% endif %}{% endif %}>{{ name }}</a>{% endfor %}</nav>
   <a class="lab" href="lab/">Open lab <span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="main" class="wrap">{% block body %}{% endblock %}</main>
-<footer><div class="wrap"><strong>Training Lab</strong><span>Enigma Camp × Danamon</span></div></footer>
+<footer><div class="wrap"><strong>Enigma Camp × Danamon</strong><span>Python for AI Architects · Module 6</span></div></footer>
 </body></html>

@@ -1,37 +1,35 @@
 {% extends "base.html" %}
 {% block config %}<script id="jupyter-config-data" type="application/json">{}</script>{% endblock %}
 {% block body %}
-<div class="crumb">Architect Programme <span>/</span> Module 6</div>
 <section class="hero">
-  <div class="hero-copy"><div class="eyebrow light">Enigma Camp × Danamon</div>
-    <h1>Python for<br><em>AI Architects</em></h1>
+  <div class="hero-copy"><div class="eyebrow">Architect Programme · Module 6</div>
+    <h1>Python for<br>AI Architects</h1>
     <p>Work with synthetic banking data, from your first Python data structures to a tested ETL pipeline.</p>
-    <a class="button warm" href="{{ sessions[0].page }}">Start first session <b aria-hidden="true">→</b></a>
   </div>
-  <div class="terminal" aria-label="Example Python code for exploring the practice data">
-    <div class="tab"><span class="terminal-mark">&gt;_</span> training_lab.py</div>
-    <pre><span class="muted"># Explore the practice dataset</span>
-<span class="syntax">import</span> pandas <span class="syntax">as</span> pd
-
-txns = pd.read_csv(
-    <span class="string">"data/transactions.csv"</span>
-)
-<span class="syntax">print</span>(len(txns))</pre>
-    <div class="output"><span aria-hidden="true">›</span> {{ datasets[0].rows }}</div>
+  <span class="watermark" aria-hidden="true">06</span>
+  <div class="cover-links">
+    <a class="cover-card info" href="{{ sessions[0].page }}"><span class="eyebrow">Day 1 · Session 1</span><strong>Start first session <span aria-hidden="true">→</span></strong></a>
+    <a class="cover-card practice" href="exercises.html"><span class="eyebrow">Exercise library</span><strong>{{ total }} notebook exercises <span aria-hidden="true">→</span></strong></a>
+    <a class="cover-card" href="resources.html"><span class="eyebrow">Practice data</span><strong>{{ datasets|length }} banking datasets <span aria-hidden="true">→</span></strong></a>
   </div>
 </section>
 <div class="overview-grid">
   <section class="curriculum"><div class="section-heading"><h2>Course sessions</h2><span class="meta">2 days · 4 sessions</span></div>
   {% for day, items in sessions|groupby('day') %}<h3 class="day">Day {{ day }} <span></span></h3>
   <div class="session-list">{% for s in items %}
-    <a class="session-row" href="{{ s.page }}"><span class="token t{{ day }}{{ s.number }}" aria-hidden="true">{{ s.token }}</span>
+    <a class="session-row" href="{{ s.page }}"><span class="token" aria-hidden="true">{{ s.token }}</span>
     <span class="row-copy"><span class="eyebrow">Session 0{{ s.number }}</span><strong>{{ s.title }}</strong><small>{{ s.description }}</small></span><span class="arrow" aria-hidden="true">→</span></a>
   {% endfor %}</div>{% endfor %}</section>
   <aside class="side">
     <h2>Practice files</h2><p>Download the synthetic CSVs used throughout the course.</p>
     {% for d in datasets %}<a class="file" href="files/data/{{ d.name }}.csv?v={{ revision }}" download><span class="file-icon" aria-hidden="true">CSV</span><span><strong>{{ d.name }}.csv</strong><small>{{ "{:,}".format(d.rows) }} rows</small></span><b aria-hidden="true">↓</b></a>{% endfor %}
     <a class="textlink" href="resources.html#dictionary">View data dictionary <span aria-hidden="true">→</span></a>
-    <div class="practice"><div class="eyebrow">Notebook practice</div><h3>Exercise library</h3><p>Find a specific exercise by session and difficulty.</p><a class="textlink" href="exercises.html">Browse {{ total }} exercises <span aria-hidden="true">→</span></a></div>
+    <div class="example"><div class="code-label">Notebook · Python</div><pre><code>import pandas as pd
+
+txns = pd.read_csv(
+    "data/transactions.csv"
+)
+print(len(txns))</code></pre><div class="result">Output <samp>{{ datasets[0].rows }}</samp></div></div>
   </aside>
 </div>
 {% endblock %}
